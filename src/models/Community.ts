@@ -6,7 +6,7 @@ export interface ForumComment {
   createdAt: string;
 }
 
-export type ForumCategory = 'general' | 'housing' | 'academics' | 'events' | 'qa' | 'transport';
+export type ForumCategory = 'general' | 'housing' | 'academics' | 'events' | 'qa' | 'transport' | 'sports' | 'gaming' | 'food' | 'photography' | 'entrepreneurship' | 'university';
 
 export interface ForumPost {
   id: string;
@@ -14,11 +14,29 @@ export interface ForumPost {
   authorUniversity: string;
   authorDegree?: string;
   category: ForumCategory;
+  communityId?: string;
   title: string;
   content: string;
   likes: number;
   comments: ForumComment[];
   createdAt: string;
+  tags?: string[];
+}
+
+export type CommunityType = 'interest' | 'university';
+
+export interface CommunityGroup {
+  id: string;
+  name: string;
+  type: CommunityType;
+  description: string;
+  category: string;
+  iconName: string;
+  bannerGradient: string;
+  memberCount: number;
+  members: string[];
+  tags: string[];
+  universityCode?: string;
 }
 
 export interface Mentor {

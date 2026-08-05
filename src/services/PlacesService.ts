@@ -1,11 +1,21 @@
 import { db } from '../db/storage';
-import { Place } from '../models/Place';
+import { Place, PlaceInterest, BudgetLevel, SecurityLevel } from '../models/Place';
+
+export interface PlaceFilterOptions {
+  category?: string;
+  interest?: PlaceInterest;
+  budget?: BudgetLevel;
+  securityLevel?: SecurityLevel;
+  hasDiscount?: boolean;
+  query?: string;
+}
 
 export class PlacesService {
-  public static getPlaces(category?: string, query?: string): Place[] {
-    let places = db.getPlaces(category);
-    if (query && query.trim()) {
-      const q = query.toLowerCase().trim();
+  public static getPlaces(options?: PlaceFilterOptions): Place[] {
+    let places = db.getPlaces(options);
+
+    if (options?.query && options.query.trim()) {
+      const q = options.query.toLowerCase().trim();
       places = places.filter(
         p => p.name.toLowerCase().includes(q) ||
              p.description.toLowerCase().includes(q) ||
@@ -14,6 +24,10 @@ export class PlacesService {
       );
     }
     return places;
+  }
+
+  public static getRandomPlace(options?: { interest?: PlaceInterest; budget?: BudgetLevel; securityLevel?: SecurityLevel }): Place | null {
+    return db.getRandomPlace(options);
   }
 
   public static addReview(placeId: string, userName: string, rating: number, comment: string): Place | null {

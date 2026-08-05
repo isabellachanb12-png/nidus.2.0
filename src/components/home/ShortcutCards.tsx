@@ -1,13 +1,15 @@
 'use client';
 
 import React from 'react';
+import { useRouter } from 'next/navigation';
 import { Compass, ShieldCheck, Users, ArrowUpRight, Star, MapPin, MessageSquare, Bus } from 'lucide-react';
 
 interface ShortcutCardsProps {
-  onSelectSection: (sectionId: string) => void;
+  onSelectSection?: (sectionId: string) => void;
 }
 
 export const ShortcutCards: React.FC<ShortcutCardsProps> = ({ onSelectSection }) => {
+  const router = useRouter();
   const cards = [
     {
       id: 'discover',
@@ -71,7 +73,10 @@ export const ShortcutCards: React.FC<ShortcutCardsProps> = ({ onSelectSection })
             return (
               <div
                 key={card.id}
-                onClick={() => onSelectSection(card.id)}
+                onClick={() => {
+                  if (onSelectSection) return onSelectSection(card.id);
+                  router.push(card.id === 'safemode' ? '/safe-mode' : `/${card.id}`);
+                }}
                 className={`group relative bg-white rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/80 cursor-pointer flex flex-col justify-between overflow-hidden transform hover:-translate-y-1 ${card.bgHover}`}
               >
                 {/* Decorative Top Accent Line */}

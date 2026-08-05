@@ -13,4 +13,9 @@ export class AuthController {
       student,
     };
   }
+
+  public static handleLogin(email: string, password: string) {
+    const student = StudentService.login(email, password);
+    return student ? { success: true, student } : { success: false, error: 'Correo o contraseña incorrectos.' };
+  }
 }

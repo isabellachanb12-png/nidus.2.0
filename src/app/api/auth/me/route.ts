@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
-import { AuthController } from '@/controllers/AuthController';
+import { getSessionStudent } from '@/lib/auth';
 
 export async function GET() {
-  const result = AuthController.handleGetCurrentUser();
-  return NextResponse.json(result);
+  const student = await getSessionStudent();
+  return NextResponse.json({ success: !!student, student }, { status: student ? 200 : 401 });
 }

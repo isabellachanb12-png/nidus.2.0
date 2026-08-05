@@ -3,10 +3,13 @@ export interface Student {
   firstName: string;
   lastName: string;
   age: number;
-  phone: string;
+  dateOfBirth: string;
+  cityOfOrigin: string;
   university: string;
   degree: string;
   email: string;
+  interests: string[];
+  preferences: string[];
   createdAt: string;
 }
 
@@ -14,8 +17,12 @@ export interface StudentRegistrationInput {
   firstName: string;
   lastName: string;
   age: number | string;
-  phone: string;
+  dateOfBirth: string;
+  cityOfOrigin: string;
   university: string;
   degree: string;
   email: string;
+  password: string;
+  interests: string[];
+  preferences: string[];
 }

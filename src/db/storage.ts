@@ -1,21 +1,30 @@
 import { Student } from '../models/Student';
-import { Place } from '../models/Place';
-import { ForumPost, Mentor } from '../models/Community';
+import { Place, PlaceInterest, BudgetLevel, SecurityLevel } from '../models/Place';
+import { ForumPost, Mentor, CommunityGroup } from '../models/Community';
+import { StudentActivity, CreateActivityInput } from '../models/Activity';
+import { AppNotification } from '../models/Notification';
 import { AlertItem } from '../models/Alert';
 import { GuideItem } from '../models/Guide';
+import { randomBytes, scryptSync, timingSafeEqual } from 'crypto';
 
-// In-Memory Database store with rich seed data for Mérida, Yucatán
+// In-Memory Database store with rich seed data for Nidus (Mérida, Yucatán)
 class StorageDB {
+  private credentials = new Map<string, string>();
+  private sessions = new Map<string, string>();
+  
   private students: Student[] = [
     {
       id: 'std-1',
       firstName: 'Mateo',
       lastName: 'González',
       age: 21,
-      phone: '9991234567',
+      dateOfBirth: '2005-01-01',
+      cityOfOrigin: 'Mérida',
       university: 'Universidad Autónoma de Yucatán (UADY)',
       degree: 'Ingeniería en Sistemas / Computación',
       email: 'mateo.gonzalez@alumnos.uady.mx',
+      interests: ['Tecnología', 'Deportes', 'Comunidad'],
+      preferences: ['Comida económica', 'Wi-Fi rápido', 'Modo Seguro'],
       createdAt: new Date().toISOString()
     }
   ];
@@ -25,6 +34,9 @@ class StorageDB {
       id: 'plc-1',
       name: 'Paseo de Montejo & Monumento a la Patria',
       category: 'tourist',
+      interest: 'culture',
+      budget: 'medium',
+      securityLevel: 'high',
       description: 'Avenida icónica de Mérida repleta de casonas neoclásicas, arboledas frondosas, cafeterías y el majestuoso Monumento a la Patria tallado por Rómulo Rozo.',
       address: 'Paseo de Montejo x 45 y 47, Centro, Mérida, Yucatán',
       openingHours: 'Abierto 24 horas (BiciRuta los domingos 8:00 - 12:30)',
@@ -43,6 +55,9 @@ class StorageDB {
       id: 'plc-2',
       name: 'Mercado de Santiago & Taquería La Lupita',
       category: 'restaurant',
+      interest: 'food',
+      budget: 'low',
+      securityLevel: 'high',
       description: 'El corazón gastronómico tradicional para estudiantes. Los mejores tacos de cochinita pibil, lechón al horno y panuchos tradicionales a precios super accesibles.',
       address: 'Calle 57 x 70 y 72, Barrio de Santiago, Centro, Mérida',
       openingHours: 'Lunes a Domingo: 6:00 AM - 3:00 PM',
@@ -61,6 +76,9 @@ class StorageDB {
       id: 'plc-3',
       name: 'Manifesto Café (Sucursal Montejo)',
       category: 'cafe',
+      interest: 'study',
+      budget: 'medium',
+      securityLevel: 'high',
       description: 'Café de especialidad mexicano ideal para estudiar, hacer trabajos en equipo y concentrarse. Wi-Fi de alta velocidad, enchufes y ambiente universitario tranquilo.',
       address: 'Calle 18 #201 x 23 y 25, García Ginerés / Montejo, Mérida',
       openingHours: 'Lunes a Sábado: 7:30 AM - 9:30 PM | Domingo: 8:00 AM - 8:00 PM',
@@ -79,6 +97,9 @@ class StorageDB {
       id: 'plc-4',
       name: 'Gran Museo del Mundo Maya de Mérida',
       category: 'museum',
+      interest: 'culture',
+      budget: 'low',
+      securityLevel: 'high',
       description: 'Espacio cultural interactivo con más de 1,100 piezas arqueológicas de la civilización maya. Arquitectura moderna espectacular y salas climatizadas.',
       address: 'Calle 60 #299 E x 2-A, Revolución, Mérida (Junto al Centro de Convenciones Siglo XXI)',
       openingHours: 'Miércoles a Lunes: 9:00 AM - 5:00 PM (Cerrado Martes)',
@@ -97,6 +118,9 @@ class StorageDB {
       id: 'plc-5',
       name: 'Parque de Las Américas',
       category: 'park',
+      interest: 'nature',
+      budget: 'low',
+      securityLevel: 'high',
       description: 'Espacio verde emblemático en la colonia García Ginerés. Cuenta con concha acústica, biblioteca colonial, zona de esquites y marquesitas deliciosas por las noches.',
       address: 'Calle 20 x 19 y 21, García Ginerés, Mérida',
       openingHours: 'Abierto 24 horas (Puestos de marquesitas 6:00 PM - 11:30 PM)',
@@ -115,6 +139,9 @@ class StorageDB {
       id: 'plc-6',
       name: 'Plaza Altabrisa & Cinépolis',
       category: 'mall',
+      interest: 'shopping',
+      budget: 'medium',
+      securityLevel: 'high',
       description: 'Centro comercial moderno en el norte de la ciudad. Tiendas de ropa, salas de cine VIP, zona de comidas climatizada y supermercados.',
       address: 'Calle 7 #451 x 20 y 22, Altabrisa, Mérida',
       openingHours: 'Lunes a Domingo: 10:00 AM - 10:00 PM',
@@ -128,6 +155,244 @@ class StorageDB {
         details: 'Miércoles estudiantil en Cinépolis (2x1 presentando credencial escolar).'
       },
       features: ['Cine', 'Restaurantes', 'Aire Acondicionado', 'Conexión Va-y-Ven']
+    },
+    {
+      id: 'plc-7',
+      name: 'La Negrita Cantina & Foro Cultural',
+      category: 'restaurant',
+      interest: 'nightlife',
+      budget: 'medium',
+      securityLevel: 'high',
+      description: 'Cantina tradicional alegre en el centro histórico con música de salsa en vivo, botanas y ambiente universitario festivo.',
+      address: 'Calle 62 x 49, Centro Histórico, Mérida',
+      openingHours: 'Martes a Domingo: 12:00 PM - 10:00 PM',
+      lat: 20.9734,
+      lng: -89.6235,
+      rating: 4.7,
+      reviewsCount: 1650,
+      image: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+      studentDiscount: {
+        available: true,
+        details: '2x1 en refrescos artesanales y botanas de cortesía.'
+      },
+      features: ['Música en Vivo', 'Salsa', 'Ambiente Festivo', 'Centro Histórico']
+    },
+    {
+      id: 'plc-8',
+      name: 'Cenote San Ignacio & Ecoparque',
+      category: 'park',
+      interest: 'sports',
+      budget: 'high',
+      securityLevel: 'high',
+      description: 'Cenote subterráneo iluminado de aguas cristalinas calidas. Ideal para nadar, snorkel y pasar un día de aventura natural al aire libre.',
+      address: 'Carretera Mérida - Campeche Km 15, Chocholá / Mérida',
+      openingHours: 'Lunes a Domingo: 9:00 AM - 6:00 PM',
+      lat: 20.7511,
+      lng: -89.8242,
+      rating: 4.9,
+      reviewsCount: 940,
+      image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
+      studentDiscount: {
+        available: true,
+        details: '25% de descuento en paquete pasadía con credencial de universidad.'
+      },
+      features: ['Nado en Cenote', 'Snorkel', 'Naturaleza', 'Eco-turismo']
+    }
+  ];
+
+  private activities: StudentActivity[] = [
+    {
+      id: 'act-1',
+      title: 'Torneo Interuniversitario de Pádel & Vóley',
+      description: 'Nos reunimos estudiantes de UADY, Anáhuac y Modelo para partidos amistosos de pádel y vóley de playa. ¡Inscríbete o ven a echar porras!',
+      category: 'deportes',
+      organizerId: 'std-1',
+      organizerName: 'Mateo González',
+      organizerUniversity: 'UADY',
+      date: '2026-08-15',
+      time: '17:00',
+      location: 'Canchas Padel Pro Altabrisa',
+      maxSpots: 12,
+      joinedStudentIds: ['std-1', 'std-2', 'std-3', 'std-4'],
+      status: 'open',
+      createdAt: new Date().toISOString()
+    },
+    {
+      id: 'act-2',
+      title: 'Noche de Juegos de Mesa y Cerveza Artesanal',
+      description: 'Tarde relajada para conocer nuevos amigos en el centro. Traemos Catan, Codenames, Uno y Mario Kart en Switch.',
+      category: 'social',
+      organizerId: 'std-2',
+      organizerName: 'Camila Torres',
+      organizerUniversity: 'Anáhuac Mayab',
+      date: '2026-08-12',
+      time: '19:30',
+      location: 'Parque de Santa Lucía (Terraza Café)',
+      maxSpots: 8,
+      joinedStudentIds: ['std-2', 'std-5', 'std-6', 'std-7', 'std-8', 'std-9', 'std-10', 'std-11'],
+      status: 'full',
+      createdAt: new Date().toISOString()
+    },
+    {
+      id: 'act-3',
+      title: 'Caminata Fotográfica & Atardecer en Progreso',
+      description: 'Tomaremos el autobús Va-y-Ven hacia el Malecón de Progreso para tomar fotos del atardecer, cenar marquesitas y caminar por el muelle.',
+      category: 'cultural',
+      organizerId: 'std-3',
+      organizerName: 'Rodrigo Pech',
+      organizerUniversity: 'Universidad Modelo',
+      date: '2026-08-18',
+      time: '16:00',
+      location: 'Paradero Va-y-Ven AutoProgreso x Centro',
+      maxSpots: 15,
+      joinedStudentIds: ['std-3', 'std-1', 'std-6'],
+      status: 'open',
+      createdAt: new Date().toISOString()
+    }
+  ];
+
+  private communityGroups: CommunityGroup[] = [
+    {
+      id: 'grp-int-1',
+      name: 'Deportes, Cenotes & Senderismo',
+      type: 'interest',
+      description: 'Para amantes del ejercicio, nado en cenotes fin de semana, carreras 5k en Paseo de Montejo y torneos de fútbol/pádel.',
+      category: 'sports',
+      iconName: 'Trophy',
+      bannerGradient: 'from-amber-500 to-orange-600',
+      memberCount: 142,
+      members: ['std-1', 'std-3', 'std-4'],
+      tags: ['Cenotes', 'Pádel', 'BiciRuta', 'Fútbol']
+    },
+    {
+      id: 'grp-int-2',
+      name: 'Gaming & Esports Mérida',
+      type: 'interest',
+      description: 'Comunidad de videojugadores universitarios: Valorant, League of Legends, Smash Bros, FIFA y torneos presenciales.',
+      category: 'gaming',
+      iconName: 'Gamepad2',
+      bannerGradient: 'from-indigo-600 to-purple-700',
+      memberCount: 98,
+      members: ['std-1', 'std-2'],
+      tags: ['Valorant', 'Smash', 'LoL', 'Console']
+    },
+    {
+      id: 'grp-int-3',
+      name: 'Foodies & Ruta de la Cochinita',
+      type: 'interest',
+      description: 'Descubrimos los mejores puestos de tacos, marquesitas, panuchos y restaurantes económicos recomendados por estudiantes.',
+      category: 'food',
+      iconName: 'Utensils',
+      bannerGradient: 'from-emerald-500 to-teal-700',
+      memberCount: 215,
+      members: ['std-1', 'std-2', 'std-3'],
+      tags: ['Cochinita', 'Panuchos', 'Marquesitas', 'Cafés']
+    },
+    {
+      id: 'grp-int-4',
+      name: 'Fotografía & Arte Urbano Yucateco',
+      type: 'interest',
+      description: 'Sesiones de fotos en fachadas históricas de Mérida, murales de arte urbano, playas y edición digital.',
+      category: 'photography',
+      iconName: 'Camera',
+      bannerGradient: 'from-rose-500 to-pink-600',
+      memberCount: 84,
+      members: ['std-3'],
+      tags: ['FotoUrbana', 'Lightroom', 'Atardeceres', 'Arquitectura']
+    },
+    {
+      id: 'grp-int-5',
+      name: 'Emprendedores & Startups Universitarias',
+      type: 'interest',
+      description: 'Red de contactos, incubadoras, proyectos de tecnología, negocios locales e ideas de emprendimiento estudiantil.',
+      category: 'entrepreneurship',
+      iconName: 'Rocket',
+      bannerGradient: 'from-blue-600 to-cyan-600',
+      memberCount: 110,
+      members: ['std-1', 'std-2'],
+      tags: ['Startups', 'Networking', 'Tech', 'Finanzas']
+    },
+    // University communities
+    {
+      id: 'grp-uni-1',
+      name: 'Comunidad UADY',
+      type: 'university',
+      description: 'Estudiantes de todas las facultades de la Universidad Autónoma de Yucatán (FIEY, FEUADY, Medicina, Odontología, Arquitectura).',
+      category: 'university',
+      iconName: 'GraduationCap',
+      bannerGradient: 'from-blue-900 to-indigo-950',
+      universityCode: 'UADY',
+      memberCount: 450,
+      members: ['std-1'],
+      tags: ['UADY', 'CampusIngenieria', 'CampusSociales', 'FEUADY']
+    },
+    {
+      id: 'grp-uni-2',
+      name: 'Anáhuac Mayab Network',
+      type: 'university',
+      description: 'Espacio oficial de interacción para alumnos de la Universidad Anáhuac Mayab en Mérida.',
+      category: 'university',
+      iconName: 'GraduationCap',
+      bannerGradient: 'from-orange-600 to-amber-700',
+      universityCode: 'Anáhuac Mayab',
+      memberCount: 320,
+      members: ['std-2'],
+      tags: ['Anahuac', 'Mayab', 'Leones']
+    },
+    {
+      id: 'grp-uni-3',
+      name: 'Comunidad Marista Mérida',
+      type: 'university',
+      description: 'Red de vinculación para estudiantes de la Universidad Marista de Mérida.',
+      category: 'university',
+      iconName: 'GraduationCap',
+      bannerGradient: 'from-blue-700 to-sky-800',
+      universityCode: 'Marista',
+      memberCount: 210,
+      members: [],
+      tags: ['Marista', 'Venados', 'Mérida']
+    },
+    {
+      id: 'grp-uni-4',
+      name: 'Universidad Modelo Mérida',
+      type: 'university',
+      description: 'Estudiantes de diseño, ingeniería, derecho y humanidades de la Universidad Modelo.',
+      category: 'university',
+      iconName: 'GraduationCap',
+      bannerGradient: 'from-emerald-700 to-teal-900',
+      universityCode: 'Universidad Modelo',
+      memberCount: 180,
+      members: ['std-3'],
+      tags: ['Modelo', 'Modelistas']
+    }
+  ];
+
+  private notifications: AppNotification[] = [
+    {
+      id: 'notif-1',
+      title: '¡Bienvenido a Nidus!',
+      content: 'Tu plataforma integral estudiantil para descubrir Mérida, unirte a comunidades y sentirte seguro en la ciudad.',
+      category: 'system',
+      timestamp: 'Hace 1 hora',
+      read: false,
+      badgeText: 'Importante'
+    },
+    {
+      id: 'notif-2',
+      title: 'Nueva actividad agregada',
+      content: 'Mateo creó la actividad "Torneo Interuniversitario de Pádel & Vóley". ¡Quedan 8 lugares disponibles!',
+      category: 'activity',
+      timestamp: 'Hace 3 horas',
+      read: false,
+      link: '/discover'
+    },
+    {
+      id: 'notif-3',
+      title: 'Aviso Modo Seguro Mérida',
+      content: 'Sistema Va-y-Ven con rutas nocturnas activas de 11:00 PM a 5:00 AM en Paseo de Montejo y Circuito Metropolitano.',
+      category: 'safety',
+      timestamp: 'Ayer',
+      read: true
     }
   ];
 
@@ -145,237 +410,168 @@ class StorageDB {
         {
           id: 'c-1',
           authorName: 'Rodrigo Pech',
-          authorUniversity: 'UADY',
-          content: '¿Incluye internet de fibra óptica? Me interesa mucho para las entregas de proyectos.',
+          authorUniversity: 'Universidad Modelo',
+          content: '¡Hola Camila! Me interesa mucho, te mandé mensaje directo por la comunidad.',
           createdAt: 'Hace 2 horas'
-        },
-        {
-          id: 'c-2',
-          authorName: 'Camila Torres',
-          authorUniversity: 'Anáhuac Mayab',
-          content: '¡Sí! Totalmente, internet de 300 Mbps y espacio de estacionamiento.',
-          createdAt: 'Hace 1 hora'
         }
       ],
-      createdAt: '2026-08-04T18:30:00Z'
+      createdAt: new Date(Date.now() - 3600000 * 5).toISOString(),
+      tags: ['Roomie', 'Renta', 'Temozón']
     },
     {
       id: 'post-2',
-      authorName: 'Santiago Méndez',
-      authorUniversity: 'Universidad Autónoma de Yucatán (UADY)',
-      authorDegree: 'Medicina',
-      category: 'transport',
-      title: 'Guía práctica: ¿Cómo usar la tarjeta Va-y-Ven Estudiantil?',
-      content: 'Para los nuevos foráneos: No paguen la tarifa general de $12 MXN. Vayan a los módulos de credencialización en la Plaza Fiesta o Paseo Montejo con su constancia de estudios vigente y CURP. Con la tarifa estudiantil el pasaje cuesta solo $5 MXN.',
-      likes: 42,
-      comments: [
-        {
-          id: 'c-3',
-          authorName: 'Valeria Ríos',
-          authorUniversity: 'Universidad Marista',
-          content: '¡Súper buen tip! También recuerden que los transbordos en los primeros 120 min tienen 50% de descuento.',
-          createdAt: 'Hace 4 horas'
-        }
-      ],
-      createdAt: '2026-08-03T10:15:00Z'
-    },
-    {
-      id: 'post-3',
-      authorName: 'Fernanda López',
-      authorUniversity: 'Instituto Tecnológico de Mérida (ITM)',
-      authorDegree: 'Ingeniería Industrial',
-      category: 'qa',
-      title: '¿Dónde comprar verduras y despensa económica sin gastar tanto?',
-      content: 'Llevo 2 semanas en Mérida y el supermercado del norte sale algo caro. ¿Recomiendan ir al Mercado Lucas de Gálvez en el centro? ¿Es seguro ir en la mañana?',
-      likes: 15,
-      comments: [
-        {
-          id: 'c-4',
-          authorName: 'Carlos May',
-          authorUniversity: 'UADY',
-          content: '100% recomendable de 7 am a 12 pm. Consigues frutas frescas y aguacate local a un tercio del precio del super.',
-          createdAt: 'Hace 5 horas'
-        }
-      ],
-      createdAt: '2026-08-02T14:20:00Z'
+      authorName: 'Mateo González',
+      authorUniversity: 'UADY',
+      authorDegree: 'Ingeniería en Sistemas',
+      category: 'academics',
+      title: 'Grupo de estudio para Algoritmos y Estructuras de Datos',
+      content: 'Estamos armando asesorías entre pares todos los jueves a las 4:00 PM en la biblioteca de CCBA / Manifesto Café. Si alguien quiere unirse para repasar Java / TypeScript, son bienvenidos.',
+      likes: 12,
+      comments: [],
+      createdAt: new Date(Date.now() - 3600000 * 24).toISOString(),
+      tags: ['Estudio', 'Sistemas', 'UADY']
     }
   ];
 
   private mentors: Mentor[] = [
     {
-      id: 'men-1',
-      name: 'Sofía Escalante',
-      university: 'Universidad Autónoma de Yucatán (UADY)',
-      degree: 'Derecho y Ciencias Jurídicas',
+      id: 'mnt-1',
+      name: 'Sofía Mendiburu',
+      university: 'UADY',
+      degree: 'Derecho',
       semester: '7mo Semestre',
-      hometown: 'Veracruz, Ver.',
-      bio: 'Llevo 3 años viviendo en Mérida. Te ayudo a ubicar rutas de transporte hacia Campus Ciencias Sociales, trámites de arrendamiento y mejores zonas seguras.',
-      contactEmail: 'sofia.escalante@alumnos.uady.mx',
-      topics: ['Alojamiento Seguro', 'Rutas Va-y-Ven', 'Trámites UADY', 'Adaptación Cultural'],
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
-      rating: 4.95
-    },
-    {
-      id: 'men-2',
-      name: 'Diego Morales',
-      university: 'Universidad Anáhuac Mayab',
-      degree: 'Ingeniería en Sistemas',
-      semester: '5to Semestre',
-      hometown: 'Tabasco',
-      bio: 'Apasionado del código y la gastronomía yucateca. Mentor de integración para estudiantes de ingeniería foráneos en el norte de Mérida.',
-      contactEmail: 'diego.morales@anahuac.mx',
-      topics: ['Renta de Autos/Transporte', 'Tutoría de Programación', 'Lugares de Estudio', 'Vida Nocturna Segura'],
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
-      rating: 4.88
-    },
-    {
-      id: 'men-3',
-      name: 'Andrea Villanueva',
-      university: 'Universidad Marista de Mérida',
-      degree: 'Medicina Cirujano',
-      semester: '6to Semestre',
-      hometown: 'Chiapas',
-      bio: 'Foránea con 3 años de experiencia balancing guardias médicas y adaptación al clima cálido de la península. ¡Feliz de guiarte!',
-      contactEmail: 'andrea.villanueva@marista.edu.mx',
-      topics: ['Estudio de Medicina', 'Gestión de Presupuesto', 'Clima y Calor', 'Salud y Farmacias'],
-      avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80',
-      rating: 5.0
+      hometown: 'Mérida',
+      bio: 'Oriunda de Mérida. Te ayudo a encontrar la mejor zona para vivir, trámites de transporte y asesoría legal estudiantil básica.',
+      contactEmail: 'sofia.mendiburu@uady.mx',
+      topics: ['Vivienda Segura', 'Rutas Va-y-Ven', 'Trámites locales'],
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+      rating: 4.9
     }
   ];
 
   private alerts: AlertItem[] = [
     {
       id: 'alt-1',
-      title: 'Descuento Estudiantil Va-y-Ven: Módulos de Credencialización Activos',
-      description: 'Recuerda tramitar o renovar tu tarjeta inteligente de transporte público. Tarifa con descuento de $5.00 MXN para todos los universitarios con constancia de estudios.',
+      title: 'Ruta Nocturna Va-y-Ven Activa',
+      description: 'Línea Periférico y Circuito Metropolitano operando con tarifa preferencial estudiantil con tarjeta inteligente.',
       category: 'transport',
-      level: 'urgent',
-      date: '5 de Agosto, 2026',
-      source: 'Agencia de Transporte de Yucatán (ATY)',
-      badgeText: 'Importante Transporte'
-    },
-    {
-      id: 'alt-2',
-      title: 'Aviso de Temperatura Alta: Recomendaciones de Hidratación',
-      description: 'Se proyectan temperaturas de hasta 37°C en la zona metropolitana de Mérida. Se recomienda mantener hidratación constante y usar bloqueador solar entre 11:00 AM y 4:00 PM.',
-      category: 'safety',
-      level: 'warning',
-      date: '5 de Agosto, 2026',
-      source: 'Protección Civil Yucatán',
-      badgeText: 'Alerta Clima'
-    },
-    {
-      id: 'alt-3',
-      title: 'Feria Universitaria de Bienvenida a Foráneos 2026',
-      description: 'Evento de integración intercomunitaria en el Parque de la Alegría con música en vivo, stands de gastronomía local y bolsas de trabajo estudiantil.',
-      category: 'university',
       level: 'info',
-      date: '8 de Agosto, 2026',
-      source: 'Comité Interuniversitario Mérida',
-      badgeText: 'Evento Estudiantil'
+      date: 'Hoy',
+      source: 'Agencia de Transporte de Yucatán',
+      badgeText: 'Transporte'
     }
   ];
 
   private guides: GuideItem[] = [
     {
       id: 'gd-1',
-      title: 'Guía Definitiva de Transporte Público: Sistema Va-y-Ven',
-      category: 'transport',
-      summary: 'Aprende a moverte por Mérida con aire acondicionado, Wi-Fi gratis y tarifa preferencial para estudiantes.',
-      content: `
-        El sistema **Va-y-Ven** ha transformado la movilidad urbana en Mérida:
-        
-        - **Tarifa Estudiantil**: $5.00 MXN (requiere Tarjeta Inteligente Amarilla/Azul).
-        - **Transbordos**: El 1er transbordo cuesta el 50% ($2.50 MXN) y el 2do transbordo es **GRATIS** dentro de los primeros 120 minutos.
-        - **Ruta Periférico**: Circula en ambos sentidos por todo el anillo periférico con paradas en facultades y centros comerciales.
-        - **Circuito Metropolitano & Noctambus**: Servicio continuo de noche (Jueves a Domingo 11:00 PM - 5:00 AM) conectando zonas universitarias con el centro.
-        - **App Móvil**: Descarga la App Va-y-Ven para rastrear en tiempo real el bus por GPS.
-      `,
-      highlights: ['Tarifa $5 MXN', 'App GPS Tiempo Real', 'Noctambus Fines de Semana', 'Climatizados con USB'],
-      readTime: '4 min de lectura',
-      iconName: 'Bus'
-    },
-    {
-      id: 'gd-2',
-      title: 'Presupuesto Promedio Mensual para Estudiante Foráneo',
-      category: 'costs',
-      summary: 'Desglose claro de gastos estimados de renta, alimentos, servicios y entretenimiento para organizar tus finanzas.',
-      content: `
-        Estimado mensual promedio en Mérida (compartiendo depa con roomie):
-        
-        - **Renta (habitación amueblada en departamento compartido)**: $3,500 - $5,500 MXN
-        - **Servicios (Luz/AC, Agua, Internet 300MB)**: $600 - $1,100 MXN (¡Ojo con el aire acondicionado!)
-        - **Despensa & Alimentación**: $2,500 - $3,800 MXN
-        - **Transporte Público**: $400 - $700 MXN
-        - **Entretenimiento & Salidas**: $1,000 - $1,800 MXN
-        
-        **Presupuesto Total Estimado**: ~$8,000 a $12,500 MXN / mes.
-      `,
-      highlights: ['Tip Luz: Usa el AC en modo ECO a 24°C', 'Mérida es de las ciudades más seguras y accesibles de México'],
-      readTime: '5 min de lectura',
-      iconName: 'DollarSign'
-    },
-    {
-      id: 'gd-3',
-      title: 'Comer Bueno, Bonito y Barato cerca de tu Campus',
-      category: 'food',
-      summary: 'Las mejores fondas, mercados locales y cocinas económicas frecuentadas por universitarios.',
-      content: `
-        Donde comen los locales y estudiantes con presupuesto ajustado:
-        
-        1. **Mercado de Santiago (Centro)**: Lechonería y cochinita tradicional ($18-$25 por taco).
-        2. **Cocinas Económicas de Cordemex (Norte)**: Menú completo con sopa, plato fuerte, agua fresca y tortillas por $75 MXN.
-        3. **Mercado Lucas de Gálvez (Centro)**: Frutas tropicales (mamey, chaya, mango) a precios de mayorista.
-        4. **Loncherías frente a Facultades UADY / ITM**: Salbutes, panuchos y empanadas de queso de bola.
-      `,
-      highlights: ['Menús Ejecutivos desde $70 MXN', 'Probar el agua de Chaya con Limón', 'Panuchos en Mercado de Santiago'],
-      readTime: '3 min de lectura',
-      iconName: 'Utensils'
-    },
-    {
-      id: 'gd-4',
-      title: 'Diccionario de Mayanismos y Expresiones Yucatecas',
-      category: 'settling',
-      summary: 'Para que entiendas a tus compañeros y profesores desde el primer día de clases.',
-      content: `
-        Palabras clave del día a día en Mérida:
-        
-        - **Buscar**: En Yucatán significa "encontrar". (*Ej: "No busco mis llaves"*).
-        - **Prestar**: Significa "pedir prestado" (*Ej: "Prestame tu pluma"*).
-        - **Bomba**: Poema satírico y divertido recitado durante jaranas o reuniones.
-        - **Chuchuluco**: Chichón o protuberancia en la cabeza.
-        - **Huaya**: Fruta agridulce típica de la región que se come con sal y chile.
-        - **Hacerlo Chevere / Chuch**: Algo tierno, consentido o agradable.
-        - **Negociado**: Objeto o aparato del que no recuerdas el nombre específico.
-      `,
-      highlights: ['Integración Cultural rápida', 'Impresiona a tus amigos locales', 'Diversión garantizada'],
-      readTime: '3 min de lectura',
-      iconName: 'BookOpen'
+      title: 'Guía de Sobrevivencia al Calor Yucateco',
+      category: 'lifestyle',
+      summary: 'Consejos esenciales sobre hidratación, horarios de sol, transporte climatizado y sueros locales.',
+      readTimeMinutes: 4,
+      content: 'Bienvenido a Mérida. El clima es cálido y húmedo la mayor parte del año. Mantén siempre agua de chaya o electrolitos a la mano.'
     }
   ];
 
-  // Helper Methods
-  public getStudents(): Student[] {
-    return this.students;
+  // Auth & Student Methods
+  public getStudent(id: string): Student | null {
+    return this.students.find(s => s.id === id) || null;
   }
 
-  public addStudent(studentData: Omit<Student, 'id' | 'createdAt'>): Student {
+  public registerStudent(studentData: any): Student {
     const newStudent: Student = {
-      ...studentData,
       id: `std-${Date.now()}`,
+      firstName: studentData.firstName,
+      lastName: studentData.lastName,
+      age: Number(studentData.age),
+      dateOfBirth: studentData.dateOfBirth,
+      cityOfOrigin: studentData.cityOfOrigin,
+      university: studentData.university,
+      degree: studentData.degree,
+      email: studentData.email.trim().toLowerCase(),
+      interests: studentData.interests || ['Comunidad'],
+      preferences: studentData.preferences || [],
       createdAt: new Date().toISOString()
     };
+
+    const salt = randomBytes(16).toString('hex');
+    const hash = scryptSync(studentData.password, salt, 64).toString('hex');
+    this.credentials.set(newStudent.email, `${salt}:${hash}`);
     this.students.unshift(newStudent);
     return newStudent;
+  }
+
+  public updateStudentProfile(id: string, updates: Partial<Student>): Student | null {
+    const index = this.students.findIndex(s => s.id === id);
+    if (index === -1) return null;
+    this.students[index] = { ...this.students[index], ...updates };
+    return this.students[index];
   }
 
   public getLatestStudent(): Student | null {
     return this.students[0] || null;
   }
 
-  public getPlaces(category?: string): Place[] {
-    if (!category || category === 'all') return this.places;
-    return this.places.filter(p => p.category === category);
+  public emailExists(email: string): boolean {
+    return this.students.some((student) => student.email === email.trim().toLowerCase());
+  }
+
+  public validateCredentials(email: string, password: string): Student | null {
+    const normalizedEmail = email.trim().toLowerCase();
+    const stored = this.credentials.get(normalizedEmail);
+    if (!stored) return null;
+    const [salt, storedHash] = stored.split(':');
+    const candidate = scryptSync(password, salt, 64);
+    if (!timingSafeEqual(candidate, Buffer.from(storedHash, 'hex'))) return null;
+    return this.students.find((student) => student.email === normalizedEmail) || null;
+  }
+
+  public createSession(email: string): string {
+    const token = randomBytes(32).toString('hex');
+    this.sessions.set(token, email.trim().toLowerCase());
+    return token;
+  }
+
+  public getStudentBySession(token?: string): Student | null {
+    const email = token ? this.sessions.get(token) : undefined;
+    return email ? this.students.find((student) => student.email === email) || null : null;
+  }
+
+  public deleteSession(token?: string): void {
+    if (token) this.sessions.delete(token);
+  }
+
+  // Places Methods
+  public getPlaces(filter?: { category?: string; interest?: PlaceInterest; budget?: BudgetLevel; securityLevel?: SecurityLevel; hasDiscount?: boolean }): Place[] {
+    let result = [...this.places];
+    if (!filter) return result;
+
+    if (filter.category && filter.category !== 'all') {
+      result = result.filter(p => p.category === filter.category);
+    }
+    if (filter.interest && filter.interest !== ('all' as any)) {
+      result = result.filter(p => p.interest === filter.interest);
+    }
+    if (filter.budget && filter.budget !== ('all' as any)) {
+      result = result.filter(p => p.budget === filter.budget);
+    }
+    if (filter.securityLevel && filter.securityLevel !== ('all' as any)) {
+      result = result.filter(p => p.securityLevel === filter.securityLevel);
+    }
+    if (filter.hasDiscount) {
+      result = result.filter(p => p.studentDiscount?.available);
+    }
+
+    return result;
+  }
+
+  public getRandomPlace(filter?: { interest?: PlaceInterest; budget?: BudgetLevel; securityLevel?: SecurityLevel }): Place | null {
+    const filtered = this.getPlaces(filter);
+    if (filtered.length === 0) {
+      // fallback to all places if filter yields no matches
+      return this.places[Math.floor(Math.random() * this.places.length)] || null;
+    }
+    return filtered[Math.floor(Math.random() * filtered.length)];
   }
 
   public addPlaceReview(placeId: string, review: { userName: string; rating: number; comment: string }): Place | null {
@@ -390,17 +586,107 @@ class StorageDB {
     };
     place.reviews.unshift(newReview);
     place.reviewsCount += 1;
-    // recalculate rating
     const totalRating = place.reviews.reduce((sum, r) => sum + r.rating, place.rating * (place.reviewsCount - 1));
     place.rating = parseFloat((totalRating / place.reviewsCount).toFixed(1));
     return place;
   }
 
-  public getForumPosts(): ForumPost[] {
-    return this.forumPosts;
+  // Activities Methods
+  public getActivities(category?: string): StudentActivity[] {
+    if (!category || category === 'all') return this.activities;
+    return this.activities.filter(a => a.category === category);
   }
 
-  public addForumPost(postData: { authorName: string; authorUniversity: string; category: ForumPost['category']; title: string; content: string }): ForumPost {
+  public createActivity(input: CreateActivityInput, organizer: Student): StudentActivity {
+    const newActivity: StudentActivity = {
+      id: `act-${Date.now()}`,
+      title: input.title,
+      description: input.description,
+      category: input.category,
+      organizerId: organizer.id,
+      organizerName: `${organizer.firstName} ${organizer.lastName}`,
+      organizerUniversity: organizer.university,
+      date: input.date,
+      time: input.time,
+      location: input.location,
+      maxSpots: Number(input.maxSpots),
+      joinedStudentIds: [organizer.id],
+      status: 'open',
+      createdAt: new Date().toISOString()
+    };
+    this.activities.unshift(newActivity);
+
+    // Create notification
+    this.addNotification({
+      title: 'Nueva Actividad Creada',
+      content: `Has creado la actividad "${newActivity.title}" para el ${newActivity.date}.`,
+      category: 'activity',
+      link: '/discover'
+    });
+
+    return newActivity;
+  }
+
+  public toggleJoinActivity(activityId: string, studentId: string): StudentActivity | null {
+    const activity = this.activities.find(a => a.id === activityId);
+    if (!activity) return null;
+
+    const isJoined = activity.joinedStudentIds.includes(studentId);
+    if (isJoined) {
+      activity.joinedStudentIds = activity.joinedStudentIds.filter(id => id !== studentId);
+      activity.status = 'open';
+    } else {
+      if (activity.joinedStudentIds.length < activity.maxSpots) {
+        activity.joinedStudentIds.push(studentId);
+        if (activity.joinedStudentIds.length >= activity.maxSpots) {
+          activity.status = 'full';
+        }
+      }
+    }
+
+    return activity;
+  }
+
+  // Communities Methods
+  public getCommunityGroups(type?: 'interest' | 'university'): CommunityGroup[] {
+    if (!type) return this.communityGroups;
+    return this.communityGroups.filter(g => g.type === type);
+  }
+
+  public toggleJoinCommunityGroup(groupId: string, studentId: string): CommunityGroup | null {
+    const group = this.communityGroups.find(g => g.id === groupId);
+    if (!group) return null;
+
+    const isMember = group.members.includes(studentId);
+    if (isMember) {
+      group.members = group.members.filter(id => id !== studentId);
+      group.memberCount = Math.max(0, group.memberCount - 1);
+    } else {
+      group.members.push(studentId);
+      group.memberCount += 1;
+    }
+
+    return group;
+  }
+
+  public getForumPosts(search?: string, category?: string): ForumPost[] {
+    let posts = [...this.forumPosts];
+    if (category && category !== 'all') {
+      posts = posts.filter(p => p.category === category);
+    }
+    if (search && search.trim()) {
+      const q = search.toLowerCase();
+      posts = posts.filter(p => 
+        p.title.toLowerCase().includes(q) || 
+        p.content.toLowerCase().includes(q) ||
+        p.authorUniversity.toLowerCase().includes(q) ||
+        (p.tags && p.tags.some(t => t.toLowerCase().includes(q)))
+      );
+    }
+    return posts;
+  }
+
+  public addForumPost(postData: { authorName: string; authorUniversity: string; authorDegree?: string; category: ForumPost['category']; title: string; content: string; communityId?: string; tags?: string[] }): ForumPost {
     const newPost: ForumPost = {
       id: `post-${Date.now()}`,
       ...postData,
@@ -422,6 +708,27 @@ class StorageDB {
     };
     post.comments.push(newComment);
     return post;
+  }
+
+  // Notifications Methods
+  public getNotifications(): AppNotification[] {
+    return this.notifications;
+  }
+
+  public markNotificationRead(id: string): void {
+    const notif = this.notifications.find(n => n.id === id);
+    if (notif) notif.read = true;
+  }
+
+  public addNotification(data: { title: string; content: string; category: AppNotification['category']; link?: string; badgeText?: string }): AppNotification {
+    const newNotif: AppNotification = {
+      id: `notif-${Date.now()}`,
+      ...data,
+      timestamp: 'Hace un momento',
+      read: false
+    };
+    this.notifications.unshift(newNotif);
+    return newNotif;
   }
 
   public getMentors(): Mentor[] {

@@ -7,7 +7,7 @@ export class CommunityController {
     return { success: true, posts };
   }
 
-  public static handleCreatePost(postData: { authorName: string; authorUniversity: string; category: ForumPost['category']; title: string; content: string }) {
+  public static handleCreatePost(postData: { authorName: string; authorUniversity: string; authorDegree?: string; category: ForumPost['category']; title: string; content: string; communityId?: string; tags?: string[] }) {
     if (!postData.authorName || !postData.title || !postData.content) {
       return { success: false, error: 'Título, contenido y autor son obligatorios' };
     }
@@ -21,6 +21,16 @@ export class CommunityController {
     }
     const post = CommunityService.addComment(postId, commentData);
     return { success: !!post, post };
+  }
+
+  public static handleGetGroups(type?: 'interest' | 'university') {
+    const groups = CommunityService.getCommunityGroups(type);
+    return { success: true, groups };
+  }
+
+  public static handleToggleJoinGroup(groupId: string, studentId: string) {
+    const group = CommunityService.toggleJoinGroup(groupId, studentId);
+    return { success: !!group, group };
   }
 
   public static handleGetMentors(university?: string, major?: string, query?: string) {

@@ -1,12 +1,21 @@
-import { PlacesService } from '../services/PlacesService';
+import { PlacesService, PlaceFilterOptions } from '../services/PlacesService';
+import { PlaceInterest, BudgetLevel, SecurityLevel } from '../models/Place';
 
 export class PlacesController {
-  public static handleGetPlaces(category?: string, query?: string) {
-    const places = PlacesService.getPlaces(category, query);
+  public static handleGetPlaces(options?: PlaceFilterOptions) {
+    const places = PlacesService.getPlaces(options);
     return {
       success: true,
       places,
       total: places.length
+    };
+  }
+
+  public static handleGetRandomPlace(options?: { interest?: PlaceInterest; budget?: BudgetLevel; securityLevel?: SecurityLevel }) {
+    const place = PlacesService.getRandomPlace(options);
+    return {
+      success: !!place,
+      place
     };
   }
 

@@ -1,29 +1,25 @@
 import { db } from '../db/storage';
-import { ForumPost, Mentor } from '../models/Community';
+import { ForumPost, Mentor, CommunityGroup } from '../models/Community';
 
 export class CommunityService {
   public static getForumPosts(category?: string, query?: string): ForumPost[] {
-    let posts = db.getForumPosts();
-    if (category && category !== 'all') {
-      posts = posts.filter(p => p.category === category);
-    }
-    if (query && query.trim()) {
-      const q = query.toLowerCase().trim();
-      posts = posts.filter(
-        p => p.title.toLowerCase().includes(q) ||
-             p.content.toLowerCase().includes(q) ||
-             p.authorName.toLowerCase().includes(q)
-      );
-    }
-    return posts;
+    return db.getForumPosts(query, category);
   }
 
-  public static createPost(postData: { authorName: string; authorUniversity: string; category: ForumPost['category']; title: string; content: string }): ForumPost {
+  public static createPost(postData: { authorName: string; authorUniversity: string; authorDegree?: string; category: ForumPost['category']; title: string; content: string; communityId?: string; tags?: string[] }): ForumPost {
     return db.addForumPost(postData);
   }
 
   public static addComment(postId: string, comment: { authorName: string; authorUniversity: string; content: string }): ForumPost | null {
     return db.addPostComment(postId, comment);
+  }
+
+  public static getCommunityGroups(type?: 'interest' | 'university'): CommunityGroup[] {
+    return db.getCommunityGroups(type);
+  }
+
+  public static toggleJoinGroup(groupId: string, studentId: string): CommunityGroup | null {
+    return db.toggleJoinCommunityGroup(groupId, studentId);
   }
 
   public static searchMentors(university?: string, major?: string, query?: string): Mentor[] {
