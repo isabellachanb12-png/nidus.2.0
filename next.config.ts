@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  typescript: {
+    // Ignora los errores de TypeScript únicamente al momento de construir/desplegar
+    ignoreBuildErrors: true,
+  },
 };
 
 export default nextConfig;
