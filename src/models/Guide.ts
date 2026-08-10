@@ -1,4 +1,3 @@
-
 export type GuideCategory = 
   | 'academic'
   | 'campus'
@@ -17,8 +16,7 @@ export interface GuideItem {
   summary: string;
   readTimeMinutes?: number;
   content: string;
-  highlights?: string[];
+  highlights: string[]; 
   readTime?: string;
   iconName?: string;
 }
-
