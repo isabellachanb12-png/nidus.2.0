@@ -4,7 +4,11 @@ export type GuideCategory =
   | 'campus'
   | 'housing'
   | 'lifestyle'
-  | 'transport';
+  | 'transport'
+  | 'costs'
+  | 'food'
+  | 'tips'
+  | 'settling';
 
 export interface GuideItem {
   id: string;
@@ -13,4 +17,8 @@ export interface GuideItem {
   summary: string;
   readTimeMinutes?: number;
   content: string;
+  highlights?: string[];
+  readTime?: string;
+  iconName?: string;
 }
+
