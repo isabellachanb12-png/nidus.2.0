@@ -103,14 +103,15 @@ export const OutofTownGuideSection: React.FC = () => {
                 </div>
 
                 {/* Highlights List */}
-                <div className="flex flex-wrap gap-2 pt-1">
-                selectedGuide.highlights?.map(...)
-                    <span key={i} className="inline-flex items-center gap-1 bg-slate-900 text-amber-400 text-xs font-semibold px-3 py-1 rounded-xl border border-slate-700">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />
-                      <span>{h}</span>
-                    </span>
-                  ))}
-                </div>
+              {/* Highlights List */}
+<div className="flex flex-wrap gap-2 pt-1">
+  {selectedGuide.highlights?.map((h, i) => (
+    <span key={i} className="inline-flex items-center gap-1 bg-slate-900 text-amber-400 text-xs px-2.5 py-1 rounded-md border border-amber-500/20">
+      <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />
+      <span>{h}</span>
+    </span>
+  ))}
+</div>
 
                 {/* Body Content */}
                 <div className="prose prose-invert max-w-none text-slate-300 text-xs sm:text-sm leading-relaxed space-y-3 whitespace-pre-line">
