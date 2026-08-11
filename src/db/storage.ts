@@ -1,4 +1,4 @@
-import { Student } from '../models/Student';
+import { Student, StudentRegistrationInput } from '../models/Student';
 import { Place, PlaceInterest, BudgetLevel, SecurityLevel } from '../models/Place';
 import { ForumPost, Mentor, CommunityGroup } from '../models/Community';
 import { StudentActivity, CreateActivityInput } from '../models/Activity';
@@ -478,7 +478,7 @@ class StorageDB {
     return this.students.find(s => s.id === id) || null;
   }
 
-  public registerStudent(studentData: any): Student {
+  public registerStudent(studentData: StudentRegistrationInput): Student {
     const newStudent: Student = {
       id: `std-${Date.now()}`,
       firstName: studentData.firstName,
@@ -549,13 +549,13 @@ class StorageDB {
     if (filter.category && filter.category !== 'all') {
       result = result.filter(p => p.category === filter.category);
     }
-    if (filter.interest && filter.interest !== ('all' as any)) {
+    if (filter.interest) {
       result = result.filter(p => p.interest === filter.interest);
     }
-    if (filter.budget && filter.budget !== ('all' as any)) {
+    if (filter.budget) {
       result = result.filter(p => p.budget === filter.budget);
     }
-    if (filter.securityLevel && filter.securityLevel !== ('all' as any)) {
+    if (filter.securityLevel) {
       result = result.filter(p => p.securityLevel === filter.securityLevel);
     }
     if (filter.hasDiscount) {

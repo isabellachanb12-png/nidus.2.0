@@ -8,7 +8,7 @@ import { WeatherData } from '../../services/WeatherService';
 interface PersonalizedHeroProps {
   student: Student | null;
   weather: WeatherData | null;
-  onOpenRegister: () => void;
+  onOpenRegister?: () => void;
 }
 
 export const PersonalizedHero: React.FC<PersonalizedHeroProps> = ({
@@ -75,7 +75,7 @@ export const PersonalizedHero: React.FC<PersonalizedHeroProps> = ({
               </p>
 
               {/* Registration Trigger CTA if not registered */}
-              {!student && (
+              {!student && onOpenRegister && (
                 <div className="pt-2">
                   <button
                     onClick={onOpenRegister}

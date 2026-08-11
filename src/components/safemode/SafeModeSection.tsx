@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import dynamic from 'next/dynamic';
-import { ShieldCheck, Bus, PhoneCall, AlertTriangle, Navigation, MapPin, CheckCircle, Info, PlusCircle, X, Send } from 'lucide-react';
+import { ShieldCheck, Bus, PhoneCall, AlertTriangle, Navigation, PlusCircle, X, Send } from 'lucide-react';
 
 // Dynamic import for Leaflet client-only rendering
 const MobilityMap = dynamic(() => import('./MobilityMapInner'), {

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Bell, AlertTriangle, Bus, School, Newspaper, Info } from 'lucide-react';
+import { Bell, AlertTriangle, Bus, School, Newspaper } from 'lucide-react';
 import { AlertItem, AlertCategory } from '../../models/Alert';
 
 export const AlertsSection: React.FC = () => {

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import {
   Users,
   MessageSquare,
@@ -19,11 +20,10 @@ import {
   Rocket,
   Hash,
   UserPlus,
-  UserMinus,
   CheckCircle2,
   Star
 } from 'lucide-react';
-import { ForumPost, Mentor, CommunityGroup } from '@/models/Community';
+import { ForumCategory, ForumPost, Mentor, CommunityGroup } from '@/models/Community';
 
 interface CommunitySectionProps {
   studentName?: string;
@@ -107,9 +107,15 @@ export const CommunitySection: React.FC<CommunitySectionProps> = ({
   };
 
   useEffect(() => {
-    fetchPosts();
-    fetchGroups();
-    fetchMentors();
+    const timer = window.setTimeout(() => {
+      void fetchPosts();
+      void fetchGroups();
+      void fetchMentors();
+    }, 0);
+
+    return () => window.clearTimeout(timer);
+  // The filters, rather than the function identity, determine when to refetch.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [forumCategory, searchQuery]);
 
   // Handle Create Post
@@ -574,7 +580,7 @@ export const CommunitySection: React.FC<CommunitySectionProps> = ({
           {mentors.map((men) => (
             <div key={men.id} className="rounded-2xl bg-white border border-slate-200/90 p-6 shadow-sm space-y-4 flex flex-col justify-between hover:shadow-md transition-all">
               <div className="flex items-start gap-4">
-                <img src={men.avatar} alt={men.name} className="h-14 w-14 rounded-2xl object-cover shadow-sm border border-slate-200" />
+                <Image src={men.avatar} alt={men.name} width={56} height={56} className="h-14 w-14 rounded-2xl object-cover shadow-sm border border-slate-200" />
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <h3 className="font-extrabold text-base text-slate-900">{men.name}</h3>
@@ -591,7 +597,7 @@ export const CommunitySection: React.FC<CommunitySectionProps> = ({
               </div>
 
               <p className="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">
-                "{men.bio}"
+                &ldquo;{men.bio}&rdquo;
               </p>
 
               <div className="space-y-3 border-t border-slate-100 pt-3">
@@ -643,7 +649,7 @@ export const CommunitySection: React.FC<CommunitySectionProps> = ({
                 <label className="font-bold text-slate-700 block mb-1">Categoría</label>
                 <select
                   value={newCategory}
-                  onChange={(e) => setNewCategory(e.target.value as any)}
+                  onChange={(e) => setNewCategory(e.target.value as ForumCategory)}
                   className="w-full rounded-xl border border-slate-200 px-3 py-2 outline-none focus:border-[#1b2a4a] bg-white cursor-pointer"
                 >
                   <option value="general">Discusión General</option>

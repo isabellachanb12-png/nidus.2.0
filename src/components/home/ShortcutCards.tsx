@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
-import { Compass, ShieldCheck, Users, ArrowUpRight, Star, MapPin, MessageSquare, Bus } from 'lucide-react';
+import { Compass, ShieldCheck, Users, ArrowUpRight } from 'lucide-react';
 
 interface ShortcutCardsProps {
   onSelectSection?: (sectionId: string) => void;

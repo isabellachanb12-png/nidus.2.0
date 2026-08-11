@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  typescript: {
-    // Ignora los errores de TypeScript únicamente al momento de construir/desplegar
-    ignoreBuildErrors: true,
+  allowedDevOrigins: ["192.168.0.115"],
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com" },
+    ],
   },
 };
 

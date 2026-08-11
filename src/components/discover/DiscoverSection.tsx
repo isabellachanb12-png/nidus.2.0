@@ -1,28 +1,25 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Place, PlaceInterest, BudgetLevel, SecurityLevel } from '@/models/Place';
+import Image from 'next/image';
+import { Place } from '@/models/Place';
 import { StudentActivity } from '@/models/Activity';
 import {
   Compass,
   Search,
   MapPin,
-  Clock,
   Star,
   Tag,
   Sparkles,
   Users,
   Calendar,
   Plus,
-  Filter,
   CheckCircle2,
   X,
   MessageSquare,
-  Send,
   DollarSign,
   ShieldCheck,
   Percent,
-  Flame
 } from 'lucide-react';
 
 interface DiscoverSectionProps {
@@ -124,11 +121,17 @@ export const DiscoverSection: React.FC<DiscoverSectionProps> = ({ studentName = 
   };
 
   useEffect(() => {
-    fetchPlaces();
+    const timer = window.setTimeout(() => void fetchPlaces(), 0);
+    return () => window.clearTimeout(timer);
+  // The filters, rather than the function identity, determine when to refetch.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedInterest, selectedBudget, selectedSecurity, discountOnly, searchQuery]);
 
   useEffect(() => {
-    fetchActivities();
+    const timer = window.setTimeout(() => void fetchActivities(), 0);
+    return () => window.clearTimeout(timer);
+  // The category, rather than the function identity, determines when to refetch.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activityCategoryFilter]);
 
   // Handle Random Recommendation
@@ -428,9 +431,11 @@ export const DiscoverSection: React.FC<DiscoverSectionProps> = ({ studentName = 
                 >
                   {/* Image Container */}
                   <div className="relative h-48 w-full bg-slate-100 overflow-hidden">
-                    <img
+                    <Image
                       src={place.image}
                       alt={place.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     
@@ -682,7 +687,7 @@ export const DiscoverSection: React.FC<DiscoverSectionProps> = ({ studentName = 
             </div>
 
             <div className="relative h-48 w-full rounded-2xl overflow-hidden">
-              <img src={randomModalPlace.image} alt={randomModalPlace.name} className="h-full w-full object-cover" />
+              <Image src={randomModalPlace.image} alt={randomModalPlace.name} fill sizes="(max-width: 640px) 100vw, 512px" className="h-full w-full object-cover" />
               {randomModalPlace.studentDiscount?.available && (
                 <span className="absolute top-3 left-3 bg-amber-500 text-slate-950 font-black text-xs px-3 py-1 rounded-lg shadow">
                   Descuento Estudiantil
@@ -745,7 +750,7 @@ export const DiscoverSection: React.FC<DiscoverSectionProps> = ({ studentName = 
             </div>
 
             <div className="relative h-56 w-full rounded-2xl overflow-hidden">
-              <img src={selectedPlace.image} alt={selectedPlace.name} className="h-full w-full object-cover" />
+              <Image src={selectedPlace.image} alt={selectedPlace.name} fill sizes="(max-width: 640px) 100vw, 512px" className="h-full w-full object-cover" />
             </div>
 
             <div>

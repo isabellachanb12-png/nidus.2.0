@@ -12,7 +12,7 @@ export async function POST(request: Request) {
     }
 
     const response = NextResponse.json(result, { status: 201 });
-    response.cookies.set(SESSION_COOKIE, createSession(result.student!.email), { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', maxAge: 60 * 60 * 24 * 7 });
+    response.cookies.set(SESSION_COOKIE, createSession(result.student!), { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', maxAge: 60 * 60 * 24 * 7 });
     return response;
   } catch {
     return NextResponse.json({ success: false, error: 'Error procesando el registro' }, { status: 500 });

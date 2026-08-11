@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { BookOpen, Bus, DollarSign, Utensils, Heart, ChevronRight, CheckCircle2, Calculator, Sparkles, Lightbulb } from 'lucide-react';
+import { BookOpen, ChevronRight, Calculator } from 'lucide-react';
 import { GuideItem } from '../../models/Guide';
 import { formatCurrency } from '../../utils/formatters';
 
@@ -77,7 +77,7 @@ export const OutofTownGuideSection: React.FC = () => {
                     <span className={`text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${
                       isSelected ? 'bg-slate-950 text-amber-400' : 'bg-slate-900 text-slate-400'
                     }`}>
-                      {guide.readTime}
+                      {guide.readTimeMinutes ? `${guide.readTimeMinutes} min` : 'Lectura rápida'}
                     </span>
                     <h4 className="font-extrabold text-sm leading-snug">{guide.title}</h4>
                     <p className={`text-xs line-clamp-1 ${isSelected ? 'text-slate-900 font-medium' : 'text-slate-400'}`}>
@@ -100,16 +100,6 @@ export const OutofTownGuideSection: React.FC = () => {
                     {selectedGuide.category}
                   </span>
                   <h3 className="text-2xl font-black text-white mt-2 leading-tight">{selectedGuide.title}</h3>
-                </div>
-
-                {/* Highlights List */}
-                <div className="flex flex-wrap gap-2 pt-1">
-                selectedGuide.highlights?.map(...)
-                    <span key={i} className="inline-flex items-center gap-1 bg-slate-900 text-amber-400 text-xs font-semibold px-3 py-1 rounded-xl border border-slate-700">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />
-                      <span>{h}</span>
-                    </span>
-                  ))}
                 </div>
 
                 {/* Body Content */}

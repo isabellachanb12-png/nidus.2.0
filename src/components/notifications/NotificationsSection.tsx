@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { AppNotification } from '@/models/Notification';
-import { Bell, ShieldAlert, Users, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Bell, ShieldAlert, Users, Sparkles, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 export const NotificationsSection: React.FC = () => {
@@ -39,7 +39,8 @@ export const NotificationsSection: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchNotifications();
+    const timer = window.setTimeout(() => void fetchNotifications(), 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const filteredNotifications = notifications.filter(n => {

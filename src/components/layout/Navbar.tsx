@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Compass, ShieldAlert, Users, Bell, BookOpen, User, Sun, UserPlus, MapPin } from 'lucide-react';
+import { Compass, ShieldAlert, Users, Bell, BookOpen, Sun, UserPlus, MapPin } from 'lucide-react';
 import { Student } from '../../models/Student';
 import { WeatherData } from '../../services/WeatherService';
 
