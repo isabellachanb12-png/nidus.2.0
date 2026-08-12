@@ -469,7 +469,8 @@ class StorageDB {
       category: 'lifestyle',
       summary: 'Consejos esenciales sobre hidratación, horarios de sol, transporte climatizado y sueros locales.',
       readTimeMinutes: 4,
-      content: 'Bienvenido a Mérida. El clima es cálido y húmedo la mayor parte del año. Mantén siempre agua de chaya o electrolitos a la mano.'
+      content: 'Bienvenido a Mérida. El clima es cálido y húmedo la mayor parte del año. Mantén siempre agua de chaya o electrolitos a la mano.',
+      highlights: ['Hidratación', 'Ropa ligera']
     }
   ];
 

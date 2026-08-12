@@ -1,0 +1,464 @@
+
+> nidus@0.1.0 dev
+> next dev --hostname 0.0.0.0
+
+▲ Next.js 16.3.0 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://0.0.0.0:3000
+✓ Ready in 487ms
+✓ Running next.config.ts took 42ms
+
+ GET /login? 200 in 694ms (next.js: 488ms, application-code: 206ms)
+ POST /api/auth/register 201 in 413ms (next.js: 350ms, application-code: 63ms)
+Using fallback Mérida weather data due to API error: [TypeError: fetch failed] {
+  [cause]: Error: connect EACCES 188.40.99.226:443
+      at <unknown> (Error: connect EACCES 188.40.99.226:443) {
+    errno: -4092,
+    code: 'EACCES',
+    syscall: 'connect',
+    address: '188.40.99.226',
+    port: 443
+  }
+}
+ GET / 307 in 98ms (next.js: 29ms, application-code: 69ms)
+ GET /login 200 in 35ms (next.js: 4ms, application-code: 31ms)
+ POST /api/auth/register 201 in 43ms (next.js: 5ms, application-code: 38ms)
+Using fallback Mérida weather data due to API error: [TypeError: fetch failed] {
+  [cause]: Error: connect EACCES 188.40.99.226:443
+      at <unknown> (Error: connect EACCES 188.40.99.226:443) {
+    errno: -4092,
+    code: 'EACCES',
+    syscall: 'connect',
+    address: '188.40.99.226',
+    port: 443
+  }
+}
+ GET / 307 in 58ms (next.js: 9ms, application-code: 49ms)
+ GET /login 200 in 44ms (next.js: 6ms, application-code: 38ms)
+ GET /login 200 in 33ms (next.js: 8ms, application-code: 25ms)
+ GET /login 200 in 26ms (next.js: 6ms, application-code: 20ms)
+ POST /api/auth/register 201 in 50ms (next.js: 11ms, application-code: 39ms)
+Using fallback Mérida weather data due to API error: [TypeError: fetch failed] {
+  [cause]: Error: connect EACCES 188.40.99.226:443
+      at <unknown> (Error: connect EACCES 188.40.99.226:443) {
+    errno: -4092,
+    code: 'EACCES',
+    syscall: 'connect',
+    address: '188.40.99.226',
+    port: 443
+  }
+}
+⨯ Error: Event handlers cannot be passed to Client Component props.
+  <... student={{...}} weather={{...}} onOpenRegister={function onOpenRegister}>
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+If you need interactivity, consider converting part of this to a Client Component.
+    at ignore-listed frames {
+  digest: '3423455713'
+}
+⨯ Error: Event handlers cannot be passed to Client Component props.
+  <... onSelectSection={function onSelectSection}>
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+If you need interactivity, consider converting part of this to a Client Component.
+    at ignore-listed frames {
+  digest: '2977982800'
+}
+ GET / 500 in 436ms (next.js: 9ms, application-code: 428ms)
+ GET /login 200 in 27ms (next.js: 6ms, application-code: 21ms)
+ GET /login 200 in 27ms (next.js: 7ms, application-code: 20ms)
+ POST /api/auth/register 201 in 41ms (next.js: 3ms, application-code: 38ms)
+Using fallback Mérida weather data due to API error: [TypeError: fetch failed] {
+  [cause]: Error: connect EACCES 188.40.99.226:443
+      at <unknown> (Error: connect EACCES 188.40.99.226:443) {
+    errno: -4092,
+    code: 'EACCES',
+    syscall: 'connect',
+    address: '188.40.99.226',
+    port: 443
+  }
+}
+ GET / 200 in 68ms (next.js: 7ms, application-code: 61ms)
+ GET /login 200 in 68ms (next.js: 9ms, application-code: 59ms)
+ POST /api/auth/register 201 in 47ms (next.js: 4ms, application-code: 42ms)
+Using fallback Mérida weather data due to API error: [TypeError: fetch failed] {
+  [cause]: Error: connect EACCES 188.40.99.226:443
+      at <unknown> (Error: connect EACCES 188.40.99.226:443) {
+    errno: -4092,
+    code: 'EACCES',
+    syscall: 'connect',
+    address: '188.40.99.226',
+    port: 443
+  }
+}
+ GET / 200 in 48ms (next.js: 8ms, application-code: 40ms)
+Using fallback Mérida weather data due to API error: [TypeError: fetch failed] {
+  [cause]: Error: connect EACCES 188.40.99.226:443
+      at <unknown> (Error: connect EACCES 188.40.99.226:443) {
+    errno: -4092,
+    code: 'EACCES',
+    syscall: 'connect',
+    address: '188.40.99.226',
+    port: 443
+  }
+}
+ GET / 200 in 38ms (next.js: 7ms, application-code: 32ms)
+ GET /discover 200 in 415ms (next.js: 384ms, application-code: 31ms)
+ GET /api/places? 200 in 362ms (next.js: 307ms, application-code: 55ms)
+ GET /api/activities? 200 in 364ms (next.js: 350ms, application-code: 14ms)
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1518638150340-f706e86654de%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 1707ms (next.js: 1509ms, application-code: 198ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1518638150340-f706e86654de%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 1707ms (next.js: 1509ms, application-code: 198ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1501339847302-ac426a4a7cbb%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 1703ms (next.js: 1553ms, application-code: 150ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1501339847302-ac426a4a7cbb%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 1703ms (next.js: 1553ms, application-code: 150ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1519331379826-f10be5486c6f%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 1701ms (next.js: 1575ms, application-code: 126ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1519331379826-f10be5486c6f%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 1701ms (next.js: 1575ms, application-code: 126ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1567449303078-57ad995bd301%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 1695ms (next.js: 1605ms, application-code: 91ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1567449303078-57ad995bd301%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 1696ms (next.js: 1605ms, application-code: 91ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1568605117036-5fe5e7bab0b7%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 1704ms (next.js: 1642ms, application-code: 62ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1568605117036-5fe5e7bab0b7%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 1704ms (next.js: 1642ms, application-code: 62ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1565299585323-38d6b0865b47%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 1708ms (next.js: 1673ms, application-code: 35ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1565299585323-38d6b0865b47%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 1709ms (next.js: 1673ms, application-code: 36ms)
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1514933651103-005eec06c04b%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 139ms (next.js: 80ms, application-code: 59ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1514933651103-005eec06c04b%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 139ms (next.js: 80ms, application-code: 60ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1507525428034-b723cf961d3e%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 139ms (next.js: 112ms, application-code: 27ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1507525428034-b723cf961d3e%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 139ms (next.js: 112ms, application-code: 27ms)
+ GET /api/places?budget=low 200 in 41ms (next.js: 17ms, application-code: 24ms)
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1565299585323-38d6b0865b47%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 197ms (next.js: 147ms, application-code: 50ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1565299585323-38d6b0865b47%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 197ms (next.js: 147ms, application-code: 50ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1568605117036-5fe5e7bab0b7%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 196ms (next.js: 166ms, application-code: 30ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1568605117036-5fe5e7bab0b7%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 196ms (next.js: 166ms, application-code: 31ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1519331379826-f10be5486c6f%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 195ms (next.js: 181ms, application-code: 14ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1519331379826-f10be5486c6f%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 196ms (next.js: 181ms, application-code: 14ms)
+ GET /api/places?budget=high 200 in 24ms (next.js: 3ms, application-code: 20ms)
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1507525428034-b723cf961d3e%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 33ms (next.js: 17ms, application-code: 16ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1507525428034-b723cf961d3e%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 33ms (next.js: 17ms, application-code: 16ms)
+ GET /api/places?budget=high&security=medium 200 in 12ms (next.js: 4ms, application-code: 8ms)
+ GET /api/places?budget=high&security=medium&discount=true 200 in 13ms (next.js: 4ms, application-code: 9ms)
+ GET /api/places?interest=food&budget=high&security=medium&discount=true 200 in 11ms (next.js: 4ms, application-code: 7ms)
+ GET /api/places?interest=nightlife&budget=high&security=medium&discount=true 200 in 14ms (next.js: 3ms, application-code: 10ms)
+ GET /api/places?interest=culture&budget=high&security=medium&discount=true 200 in 15ms (next.js: 3ms, application-code: 12ms)
+ GET /api/places?interest=culture&security=medium&discount=true 200 in 12ms (next.js: 3ms, application-code: 9ms)
+ GET /api/places?interest=culture&security=medium 200 in 14ms (next.js: 4ms, application-code: 11ms)
+ GET /api/places?interest=sports&security=medium 200 in 23ms (next.js: 7ms, application-code: 15ms)
+ GET /api/places?interest=study&security=medium 200 in 13ms (next.js: 3ms, application-code: 10ms)
+ GET /api/places?interest=nature&security=medium 200 in 17ms (next.js: 5ms, application-code: 11ms)
+ GET /api/places?interest=shopping&security=medium 200 in 16ms (next.js: 3ms, application-code: 13ms)
+ GET /api/places?interest=shopping&budget=low&security=medium 200 in 14ms (next.js: 4ms, application-code: 10ms)
+ GET /api/places?interest=shopping&security=medium 200 in 15ms (next.js: 3ms, application-code: 12ms)
+ GET /api/places?interest=nightlife&security=medium 200 in 23ms (next.js: 4ms, application-code: 20ms)
+ GET /api/places?security=medium 200 in 14ms (next.js: 3ms, application-code: 10ms)
+ GET /api/places?budget=low&security=medium 200 in 16ms (next.js: 4ms, application-code: 12ms)
+ GET /api/places?security=medium 200 in 10ms (next.js: 3ms, application-code: 6ms)
+ GET /api/places? 200 in 29ms (next.js: 11ms, application-code: 18ms)
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1565299585323-38d6b0865b47%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 194ms (next.js: 104ms, application-code: 90ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1565299585323-38d6b0865b47%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 194ms (next.js: 104ms, application-code: 90ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1518638150340-f706e86654de%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 196ms (next.js: 122ms, application-code: 74ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1518638150340-f706e86654de%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 196ms (next.js: 122ms, application-code: 75ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1501339847302-ac426a4a7cbb%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 196ms (next.js: 138ms, application-code: 58ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1501339847302-ac426a4a7cbb%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 196ms (next.js: 138ms, application-code: 58ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1568605117036-5fe5e7bab0b7%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 196ms (next.js: 152ms, application-code: 44ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1568605117036-5fe5e7bab0b7%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 196ms (next.js: 152ms, application-code: 44ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1519331379826-f10be5486c6f%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 196ms (next.js: 165ms, application-code: 31ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1519331379826-f10be5486c6f%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 196ms (next.js: 165ms, application-code: 31ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1567449303078-57ad995bd301%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 198ms (next.js: 180ms, application-code: 19ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1567449303078-57ad995bd301%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 198ms (next.js: 180ms, application-code: 19ms)
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1514933651103-005eec06c04b%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 58ms (next.js: 30ms, application-code: 28ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1514933651103-005eec06c04b%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 58ms (next.js: 30ms, application-code: 28ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1507525428034-b723cf961d3e%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 58ms (next.js: 46ms, application-code: 12ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1507525428034-b723cf961d3e%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 58ms (next.js: 46ms, application-code: 12ms)
+ GET /api/places?interest=sports 200 in 19ms (next.js: 5ms, application-code: 14ms)
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1507525428034-b723cf961d3e%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 71ms (next.js: 57ms, application-code: 14ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1507525428034-b723cf961d3e%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 71ms (next.js: 57ms, application-code: 14ms)
+ GET /api/places?interest=culture 200 in 13ms (next.js: 3ms, application-code: 10ms)
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1518638150340-f706e86654de%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 57ms (next.js: 26ms, application-code: 32ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1518638150340-f706e86654de%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 57ms (next.js: 26ms, application-code: 32ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1568605117036-5fe5e7bab0b7%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 58ms (next.js: 43ms, application-code: 15ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1568605117036-5fe5e7bab0b7%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 58ms (next.js: 43ms, application-code: 16ms)
+ GET /safe-mode 200 in 580ms (next.js: 545ms, application-code: 35ms)
+ GET /community 200 in 284ms (next.js: 263ms, application-code: 21ms)
+ GET /api/community?type=posts 200 in 268ms (next.js: 244ms, application-code: 24ms)
+ GET /api/community?type=mentors 200 in 268ms (next.js: 253ms, application-code: 16ms)
+ GET /api/community?type=groups 200 in 273ms (next.js: 260ms, application-code: 13ms)
+ POST /api/community 200 in 14ms (next.js: 4ms, application-code: 10ms)
+ GET /api/community?type=groups 200 in 13ms (next.js: 3ms, application-code: 10ms)
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1534528741775-53994a69daeb%3Fauto%3Dformat%26fit%3Dcrop%26w%3D200%26q%3D80&w=64&q=75 500 in 122ms (next.js: 109ms, application-code: 13ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1534528741775-53994a69daeb%3Fauto%3Dformat%26fit%3Dcrop%26w%3D200%26q%3D80&w=64&q=75 500 in 122ms (next.js: 109ms, application-code: 13ms)
+ GET /notifications 200 in 220ms (next.js: 196ms, application-code: 24ms)
+ GET /api/notifications 200 in 239ms (next.js: 232ms, application-code: 7ms)
+ GET /profile 200 in 415ms (next.js: 375ms, application-code: 40ms)
+ GET /profile 200 in 29ms (next.js: 5ms, application-code: 23ms)
+ GET /notifications 200 in 31ms (next.js: 6ms, application-code: 24ms)
+ GET /api/notifications 200 in 20ms (next.js: 4ms, application-code: 16ms)
+Using fallback Mérida weather data due to API error: [TypeError: fetch failed] {
+  [cause]: Error: connect EACCES 188.40.99.226:443
+      at <unknown> (Error: connect EACCES 188.40.99.226:443) {
+    errno: -4092,
+    code: 'EACCES',
+    syscall: 'connect',
+    address: '188.40.99.226',
+    port: 443
+  }
+}
+ GET / 200 in 37ms (next.js: 6ms, application-code: 31ms)
+ GET /discover 200 in 27ms (next.js: 6ms, application-code: 21ms)
+ GET /api/activities? 200 in 23ms (next.js: 8ms, application-code: 16ms)
+ GET /api/places? 200 in 23ms (next.js: 14ms, application-code: 8ms)
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1565299585323-38d6b0865b47%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 223ms (next.js: 128ms, application-code: 95ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1565299585323-38d6b0865b47%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 223ms (next.js: 128ms, application-code: 96ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1518638150340-f706e86654de%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 225ms (next.js: 146ms, application-code: 79ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1518638150340-f706e86654de%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 225ms (next.js: 146ms, application-code: 79ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1501339847302-ac426a4a7cbb%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 226ms (next.js: 164ms, application-code: 62ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1501339847302-ac426a4a7cbb%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 226ms (next.js: 164ms, application-code: 62ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1568605117036-5fe5e7bab0b7%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 226ms (next.js: 179ms, application-code: 47ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1568605117036-5fe5e7bab0b7%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 226ms (next.js: 179ms, application-code: 48ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1567449303078-57ad995bd301%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 225ms (next.js: 194ms, application-code: 31ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1567449303078-57ad995bd301%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 225ms (next.js: 194ms, application-code: 31ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1519331379826-f10be5486c6f%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 227ms (next.js: 210ms, application-code: 17ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1519331379826-f10be5486c6f%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 227ms (next.js: 210ms, application-code: 17ms)
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+[TypeError: fetch failed] {
+  [cause]: AggregateError: 
+      at ignore-listed frames {
+    code: 'EACCES',
+    [errors]: [ [Error], [Error], [Error], [Error] ]
+  }
+}
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1514933651103-005eec06c04b%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 56ms (next.js: 25ms, application-code: 31ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1514933651103-005eec06c04b%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 56ms (next.js: 25ms, application-code: 31ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1507525428034-b723cf961d3e%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 55ms (next.js: 43ms, application-code: 12ms)
+ GET /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1507525428034-b723cf961d3e%3Fauto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&w=640&q=75 500 in 55ms (next.js: 43ms, application-code: 12ms)
+ GET /safe-mode 200 in 25ms (next.js: 7ms, application-code: 18ms)
+ GET /community 200 in 28ms (next.js: 7ms, application-code: 21ms)
+ GET /api/community?type=posts 200 in 29ms (next.js: 7ms, application-code: 22ms)
+ GET /api/community?type=groups 200 in 28ms (next.js: 12ms, application-code: 16ms)
+ GET /api/community?type=mentors 200 in 29ms (next.js: 20ms, application-code: 9ms)
+ GET /notifications 200 in 24ms (next.js: 5ms, application-code: 19ms)
+ GET /api/notifications 200 in 26ms (next.js: 4ms, application-code: 22ms)
+ GET /profile 200 in 25ms (next.js: 7ms, application-code: 19ms)
+ GET /notifications 200 in 25ms (next.js: 6ms, application-code: 19ms)
+ GET /api/notifications 200 in 28ms (next.js: 4ms, application-code: 24ms)
+Using fallback Mérida weather data due to API error: [TypeError: fetch failed] {
+  [cause]: Error: connect EACCES 188.40.99.226:443
+      at <unknown> (Error: connect EACCES 188.40.99.226:443) {
+    errno: -4092,
+    code: 'EACCES',
+    syscall: 'connect',
+    address: '188.40.99.226',
+    port: 443
+  }
+}
+ GET / 200 in 59ms (next.js: 6ms, application-code: 53ms)
